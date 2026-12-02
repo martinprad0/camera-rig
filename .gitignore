@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pcap
+*.pcapng
+*.log
+captures/
+*/results/*
+!*/results/.gitkeep
+# Vendor app and its decompilation stay local: see "Legal" in README.md
+scorp-gimbal/apk/
+scorp-gimbal/decompiled/
+scorp-gimbal/env/jadx/
