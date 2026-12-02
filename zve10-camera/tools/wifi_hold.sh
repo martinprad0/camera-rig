@@ -11,8 +11,8 @@
 # ALWAYS run `restore` when finished: this host allows a single `managed`
 # interface, so while joined there is no route off the camera's network.
 set -uo pipefail
-MAC_PREFIX="10:68:34"
-HOME_SSID="FibraETB5848"
+MAC_PREFIX="${CAMERA_MAC_PREFIX:-10:68:34}"
+HOME_SSID="${HOME_SSID:-$(nmcli -t -f NAME,TYPE connection show --active | grep -m1 ":802-11-wireless$" | cut -d: -f1)}"   # the network to go back to
 
 find_ap() {
   nmcli device wifi rescan >/dev/null 2>&1

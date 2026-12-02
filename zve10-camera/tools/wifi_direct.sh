@@ -19,8 +19,8 @@
 set -uo pipefail
 
 PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-MAC_PREFIX="10:68:34"          # this body: d8:10:68:34:63:61 / da:10:68:34:e3:61
-HOME_SSID="FibraETB5848"
+MAC_PREFIX="${CAMERA_MAC_PREFIX:-10:68:34}"          # this body: d8:10:68:34:xx:xx / da:10:68:34:xx:xx
+HOME_SSID="${HOME_SSID:-$(nmcli -t -f NAME,TYPE connection show --active | grep -m1 ":802-11-wireless$" | cut -d: -f1)}"   # the network to go back to
 LABEL="wifi-direct"
 WAIT_MIN=0
 PASSWORD=""

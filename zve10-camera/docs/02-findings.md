@@ -911,7 +911,7 @@ this body under PC Remote.
   `Power Save Start Time` before a measurement run.
 - **Every session rotates the SSID suffix and the channel.** Observed:
   `mAZ0` on ch 11, `LzE1` on ch 11, `mAZ0` on ch 1, `mAZ0` on ch 6 — same BSSID
-  `da:10:68:34:e3:61` throughout. Match on the MAC prefix, never the SSID.
+  `da:10:68:34:xx:xx` throughout. Match on the MAC prefix, never the SSID.
 - **`nmcli -t` escapes colons in BSSIDs as `\:`**, so grepping its output for a
   MAC prefix like `10:68:34` silently never matches. This produced a hundred
   consecutive "not beaconing" reports while `iw dev wlo1 scan dump` could see

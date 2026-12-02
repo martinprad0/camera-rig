@@ -169,7 +169,7 @@ libusb and libgphoto2 both claim interface 0 exclusively. A gphoto2 session and
 This chip allows **one `managed` interface**. In Wi-Fi Direct the camera *is*
 the access point, so joining it means leaving the home network for the
 duration — you cannot hold both. `tools/wifi_direct.sh` and `wifi_hold.sh`
-restore `FibraETB5848` from an `EXIT` trap; keep that trap in anything new.
+restore the home network (`$HOME_SSID`) from an `EXIT` trap; keep that trap in anything new.
 
 Camera as AP: it is the default gateway, `192.168.122.1` in Direct mode,
 `192.168.2.36` when the camera joined the house network in Access Point mode.
